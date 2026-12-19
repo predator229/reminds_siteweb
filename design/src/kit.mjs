@@ -51,9 +51,10 @@ export function ctx(lang, key) {
   const P = '/'; // site réel : chemins absolus (404.html est servi à toutes les profondeurs)
   const t = (fr, en) => (lang === 'en' ? en : fr);
   const href = (k, l = lang) => P + ROUTES[k][l].replace(/(^|\/)index\.html$/, '$1');
+  // Les deux variantes portent le même alt : celle du mode inactif est en display:none, donc lue une seule fois.
   const shot = (name, cls = '', w = 1440, h = 900, alt = '') => {
     const s = lang === 'en' ? '-en' : '';
-    return ['light', 'dark'].map((m) => `<img class="shot-${m} ${cls}" src="${P}images/app/${name}-${m}${s}.webp" width="${w}" height="${h}" alt="${m === 'light' ? alt : ''}"${m === 'dark' ? ' aria-hidden="true"' : ''} decoding="async">`).join('');
+    return ['light', 'dark'].map((m) => `<img class="shot-${m} ${cls}" src="${P}images/app/${name}-${m}${s}.webp" width="${w}" height="${h}" alt="${alt}" decoding="async">`).join('');
   };
   return { lang, key, P, t, href, shot, EN: lang === 'en' };
 }
